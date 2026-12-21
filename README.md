@@ -163,7 +163,7 @@ easyCRMLite 2.10.0 remains available, frozen as it was published: on the **Relea
 
 ## Need help?
 
-Support for installation and guidance can be purchased: write to **contact@easycrm.me**.
+Support is not provided, and it should not be needed: easyCRMLite and easyCRM are made to be installed and used on your own. If you really need some, write to **contact@easycrm.me** and we will evaluate what we can do.
 
 ## Need it online, on your phone too?
 
