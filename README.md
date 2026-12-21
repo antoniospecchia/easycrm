@@ -7,7 +7,7 @@ No cloud, no account, no subscription: your data stays on your computer, and eas
 
 ## Two local versions
 
-| | **easyCRMLite pg 3.0.0** | **easyCRMLite 2.10.0** |
+| | **easyCRMLite pg 3.0.1** | **easyCRMLite 2.10.0** |
 |---|---|---|
 | Database | PostgreSQL, packaged inside the program: no database server to install | SQLite, built into Node.js |
 | Status | Current, still being developed | Frozen: no further changes |
@@ -36,7 +36,7 @@ Everything below describes **easyCRMLite pg**. easyCRMLite 2.10 comes with its o
 - **Bulk actions**: tag, archive, flag, add tasks, set a field or delete several records at once
 - **Settings → Lists**: the values behind Interaction, Occupation, Source, Location, Role in a deal and Tags: add, rename, merge, reorder, delete, with a safety copy before each change
 - **Safe imports** (CSV): every import is a batch you can show or undo; it fills empty fields only and lists anything else for you to decide
-- **Exports and backup**: CSV of everybody, of an import or of a filter, and a backup of everything, saved on your **Desktop or in Downloads**, with **Show in Finder** (Explorer on Windows)
+- **Exports and backup**: CSV of everybody, of an import or of a filter, and a backup of everything, saved on your **Desktop or in Downloads**, with **Show in Finder** (Explorer on Windows). **Restore** puts a backup back
 - **Place names in their own language**: Milano, not Milan; Lefkosia and Lemesos in Cyprus
 
 ## Download
@@ -45,7 +45,7 @@ Get the latest version from the **Releases** page:
 
 👉 **<https://github.com/antoniospecchia/easyCRM/releases/latest>**
 
-Under **Assets**, click **`easyCRMLite-pg-v3.0.0.zip`** (the version number changes with each release).
+Under **Assets**, click **`easyCRMLite-pg-v3.0.1.zip`** (the version number changes with each release).
 
 > Use the ZIP from **Releases**, not the green **Code → Download ZIP** button: the Releases ZIP is the tested program, and on Mac and Linux it keeps the start files ready to run.
 
@@ -72,7 +72,7 @@ You need **Node.js 22.13 or newer**, the free engine easyCRMLite pg runs on. Ins
 1. Install Node.js LTS from <https://nodejs.org>.
 2. Download the ZIP (see [Download](#download) above) and double-click it to extract it, e.g. into `Documents`.
 3. **Coming from easyCRMLite 2.10?** Copy your `crm.db` into the new folder now (see [Coming from easyCRMLite 2.10](#coming-from-easycrmlite-210)).
-4. Open **Terminal**, type `cd ` (with a space), drag the `easyCRMLite-pg-v3.0.0` folder onto the Terminal window, press Enter, then run:
+4. Open **Terminal**, type `cd ` (with a space), drag the `easyCRMLite-pg-v3.0.1` folder onto the Terminal window, press Enter, then run:
    ```bash
    ./install.sh
    ```
@@ -84,7 +84,7 @@ You need **Node.js 22.13 or newer**, the free engine easyCRMLite pg runs on. Ins
 Any Linux that runs a current Node.js LTS.
 
 ```bash
-cd easyCRMLite-pg-v3.0.0
+cd easyCRMLite-pg-v3.0.1
 ./install.sh
 ./start.sh
 ```
@@ -94,7 +94,7 @@ cd easyCRMLite-pg-v3.0.0
 Your contacts come with you, checked value by value.
 
 1. **Close easyCRMLite 2.10.**
-2. Copy **`crm.db`** from your old easyCRMLite folder into the new `easyCRMLite-pg-v3.0.0` folder (on a Mac, hold **Option** while dragging, so it is copied, not moved).
+2. Copy **`crm.db`** from your old easyCRMLite folder into the new `easyCRMLite-pg-v3.0.1` folder (on a Mac, hold **Option** while dragging, so it is copied, not moved).
 3. Install and start easyCRMLite pg as above. At its first start it saves a copy of `crm.db` in `backups/`, copies everything into PostgreSQL, compares every value, and tells you how many people, companies and deals it brought over.
 
 - `crm.db` itself is not changed, and your old folder is not touched: easyCRMLite 2.10 still opens it.
@@ -106,9 +106,10 @@ Your contacts come with you, checked value by value.
 
 - Everything lives in the **`data`** folder inside the easyCRMLite pg folder.
 - **To back up**: **Settings → Exports and backup → Backup of everything → Save**, then choose Desktop or Downloads. To copy the `data` folder by hand instead, **close easyCRMLite pg first**: a copy taken while it runs can be broken.
+- **To restore**: **Settings → Exports and backup → Restore from a backup**. The backup takes the place of everything in the CRM; a safety copy of what was there is kept first, and every value is checked. Backups made by 3.0.0 work too.
 - **One easyCRMLite pg at a time**: a second one on the same data stops with a message instead of starting.
 - easyCRMLite pg only listens on your own computer (`127.0.0.1`); other devices on your network cannot open it.
-- Before a merge, a list change or the deletion of an import, a **safety copy** of all the data is kept (the last 30), in **Settings → Exports and backup**.
+- Before a merge, a list change, the deletion of an import or a restore, a **safety copy** of all the data is kept (the last 30), in **Settings → Exports and backup**.
 
 ### Importing contacts (CSV)
 
@@ -123,7 +124,7 @@ Jane Doe,jane@example.com,+44 20 1234 5678,ACME Ltd,https://acme.example,Met at 
 
 Unzip the new version into its own folder and copy your `data` folder across. Your old folder stays untouched, so it is also your backup.
 
-**Which version do I have?** When easyCRMLite pg starts, its window shows a line like `Version: 3.0.0`; it is also in **Settings → About**.
+**Which version do I have?** When easyCRMLite pg starts, its window shows a line like `Version: 3.0.1`; it is also in **Settings → About**.
 
 1. **Close easyCRMLite pg**: close its window (on a Mac, press **Ctrl+C** in Terminal first).
 2. **Download** the new ZIP and extract it into a new folder. Never extract it into your old folder.
@@ -150,7 +151,6 @@ Unzip the new version into its own folder and copy your `data` folder across. Yo
 
 - Single user, no login: anyone who can use your computer can open easyCRMLite pg.
 - easyCRMLite pg does not read your email: it does not see the messages you send or receive. The online version, easyCRM, does.
-- **Restore** from a backup file is not available in 3.0.0.
 - New documents are web links; files on your computer attached in 2.10 still open.
 - Tags cannot contain a comma (commas separate tags).
 - All contacts load at once; comfortable up to a few thousand.
@@ -167,18 +167,24 @@ Support for installation and guidance can be purchased: write to **contact@easyc
 
 ## Need it online, on your phone too?
 
-**easyCRM**, the online version, is available. It is set up for you on its own server with its own database: your copy is not shared with anyone, so your data stays yours alone. Write to **contact@easycrm.me** for information.
+**easyCRM** is the online version: everything in easyCRMLite pg, plus access from your phone, several users, and your email in each contact's history. It is a separate product, for sale:
 
-Main details:
+- **£100, paid once.** No subscription, any number of users, and updates are free.
+- **You install it, on hosting of your own.** Hosting and installation are not included in the price.
+- **It is yours alone**: your copy, your server, your database. Nobody else's data is in it, and we have no access to it.
+- **Your data moves with you**: the backup of easyCRMLite pg (or the `crm.db` of easyCRMLite 2.10) goes into easyCRM, with companies, deals, tasks and history, and every value is checked.
+
+Write to **contact@easycrm.me** to buy it or to ask.
+
+What it needs, and what it does:
 
 - **Server:** any hosting that runs Node.js apps, from a shared hosting plan to a private server
-- **Database:** PostgreSQL on that server, a database of your own
-- **Engine:** Node.js 22 or newer
+- **Database:** PostgreSQL 18 on that server, a database of your own
+- **Engine:** Node.js 22.13 or newer
 - **Access:** from any browser, on a computer or a phone; no app to install
 - **Sign-in:** personal accounts with roles (admin, user, edit-only user); admins confirm with a code on their phone; trusted devices stay signed in for 30 days
 - **Email:** works with mailboxes on your own domain hosted by a standard mail provider (IMAP access with a password, as most hosting companies give). Sent and received messages appear in each contact's history. **Gmail, Google Workspace and Outlook / Microsoft 365 are not integrated at present**, even when they run on your own domain
-- **Backups:** your host's daily backup, plus easyCRM's own export
-- Everything in easyCRMLite pg, plus several users and email
+- **Files on your computer** attached to contacts in easyCRMLite 2.10 do not open online: only web links do
 
 ## Credits
 
