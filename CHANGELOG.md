@@ -1,6 +1,76 @@
 # Changelog
 
-## 2.10.0 — December 2026
+## easyCRMLite pg 3.0.3 — December 2026
+
+### New
+- **A User's Guide**, `Users Guide.pdf`, in the easyCRMLite pg folder: what you can do, page by page of your day, and what to do when something surprises you. It is brought up to date with every release.
+- **Tasks can have a time**, on the 24-hour clock, and say how long they last. The time can be given once there is a date.
+- **The task of a deal is with one person or with everybody on the deal.** The critical tasks of a stage start with everybody, and show on the page of each person.
+
+### Corrected
+- Task lines are easier to read in a narrow window.
+
+### Updating from 3.0.0, 3.0.1 or 3.0.2
+Unzip 3.0.3 into its own folder and copy your `data` folder across, as described in the README.
+
+## easyCRMLite pg 3.0.2 — December 2026
+
+### New
+- **Tasks say which stage they come from**: a task added by a stage of the pipeline shows “Critical task of” and the name of the stage on the Tasks page and on the contact's page too, not only on the deal.
+- **The critical tasks of a stage are a proper list**, in Settings → Pipelines: change, remove or add them one at a time. A deal has a link to the tasks of the stage it is in. Changes apply to deals that enter the stage from then on; tasks already on a deal stay as they are.
+
+### Corrected
+- **Simpler installation on a Mac**: double-click `start-easyCRMLite-pg.command`, which installs easyCRMLite pg the first time and starts it every time after that. There is nothing to type in Terminal.
+- **macOS no longer asks for approval at every start**: the installer takes the "downloaded from the internet" mark off the easyCRMLite pg folder, and only that folder. The first start of a new version may still need **Open Anyway**, in System Settings → Privacy & Security.
+- **Settings → About** now says that support is not provided, as the README does.
+
+Nothing changes in your data.
+
+### Updating from 3.0.0 or 3.0.1
+Unzip 3.0.2 into its own folder and copy your `data` folder across, as described in the README.
+
+## easyCRMLite pg 3.0.1 — December 2026
+
+### New
+- **Restore from a backup**, in Settings → Exports and backup. The backup takes the place of everything, a safety copy of what was there is kept first, and every value is checked; if anything differs, nothing changes. Backups made by 3.0.0, safety copies and the `crm.db` of easyCRMLite 2.10 work too.
+- **The backup now holds the imports as well**, with what they left to decide.
+- **Your data can move to easyCRM**, the online version: it reads the same backup.
+
+### Corrected
+- **A new CRM has something to begin with**, as in 2.10: the pipelines Buyer, Partner and Promoter with their stages, and the values of the lists. In 3.0.0 they were missing, so a deal could not be added before making a pipeline. If you started with 3.0.0, they appear at the next start, only where you have none.
+- **Smaller**: parts of the program that easyCRMLite pg does not use were taken out.
+
+### Updating from 3.0.0
+Unzip 3.0.1 into its own folder and copy your `data` folder across, as described in the README.
+
+## easyCRMLite pg 3.0.0 — December 2026
+
+**easyCRMLite pg** is easyCRMLite on **PostgreSQL**, packaged inside the program: there is still nothing to install but Node.js, and everything stays on your computer. **easyCRMLite 2.10.0**, on SQLite, remains available, unchanged, for anyone who prefers it.
+
+### New
+- **PostgreSQL inside easyCRM.** Your data is now a folder, `data`, next to the program, instead of the file `crm.db`.
+- **Your easyCRMLite 2.10 data comes with you.** Put your `crm.db` in the easyCRMLite pg folder before the first start: easyCRMLite pg copies everything into PostgreSQL, checks every value, and tells you how many people, companies and deals it brought over. `crm.db` is not changed, and a copy of it is saved in `backups/` first. If anything differs, nothing is kept and easyCRMLite pg says why.
+- **A page for every contact, company and deal**, with its own address: the browser's Back button returns to the list as it was. Fields are changed by clicking them, one at a time, with Undo.
+- **Deals first.** easyCRMLite pg opens on Deals; the boxes at the top are Deals, Contacts, Leads, Companies, Tasks, Follow up, Archived.
+- **Companies have their own email, phone, website and location**, and a company's page lists its contacts, leads, archived people and deals.
+- **Settings** in one place: Lists, Pipelines, Companies to review, Imports, Exports and backup, About.
+- **Place names in their own language**: Milano, not Milan; Lefkosia and Lemesos in Cyprus.
+
+### Kept from easyCRMLite 2.10
+- Exports and backups are saved on the **Desktop or in Downloads**, as you choose, with **Show in Finder** (Explorer on Windows).
+- Files on your computer attached to contacts in easyCRMLite 2.10 still open with their usual app.
+- The same installers and start files for Mac, Windows and Linux.
+
+### Good to know
+- **One easyCRMLite pg at a time.** A second one on the same data stops with a message instead of starting.
+- **Larger**: about 40 MB once installed, and the `data` folder takes about 40 MB even when empty.
+- **No way back to easyCRMLite 2.10** for data entered in easyCRMLite pg. Keep your old easyCRMLite folder as long as you like: it is not touched.
+- **Back up with 💾 Backup** (in Settings → Exports and backup). To copy the `data` folder by hand, close easyCRMLite pg first.
+- New documents are web links (Google Drive, Dropbox…). Files attached in easyCRMLite 2.10 keep working.
+- **Restore** from a backup file is not in easyCRMLite pg 3.0.0.
+- Email is not read by easyCRMLite pg: the online version, easyCRM, does that.
+
+## easyCRMLite 2.10.0 — December 2026
 
 ### New
 - **Occupation: the kind of job.** A new field next to Role. Role keeps the job title as written (often a whole LinkedIn headline); Occupation says what kind of job it is, from a list: HR, Legal, Executive / Owner, Finance / Accounting, Consultant / Advisor, Coach / Trainer, Sales / Marketing, Technology, Operations, Academic / Research, Media / Publishing, Other. Use it in 🔍 Filters (Occupation is HR, Occupation is not Legal…), in ✏️ Set field and in the yellow cells; it is shown in the contact window and can be changed in Edit Contact.
@@ -23,7 +93,7 @@
 ### Notes
 - Exports (all contacts, an import batch, a filter) have an Occupation column after Role.
 
-## 2.9.0 — December 2026
+## easyCRMLite 2.9.0 — December 2026
 
 ### New
 - **📋 Lists, in ⚙️ Controls.** One window for the lists behind your fields: Interaction, Source, Location, Deal roles and Tags. For each value it shows how many records use it (click the number to see them in the main list). Add a value; click one to rename it, or rename it to another value to merge the two; ▲▼ to change the order; 🗑️ to delete it, choosing where its records go (another value, or empty). Renames, merges and deletions also change the saved filters that use the value. A copy of the database is saved in `backups/` before each rename, merge or delete.
@@ -40,7 +110,7 @@
 - Backups include the lists and the deals' notes.
 - Deleting a deal deletes its own notes; notes of people stay with them.
 
-## 2.8.0 — December 2026
+## easyCRMLite 2.8.0 — December 2026
 
 ### New
 - **🔍 Filters.** Build a filter once, give it a name, and it appears next to your groups at the top. Opening it selects the records again, so its list is always current.
@@ -68,7 +138,7 @@
 ### Fixed
 - In Edit Contact and Add Contact, the Interaction list was squeezed to a sliver by the date box next to it.
 
-## 2.7.0 — December 2026
+## easyCRMLite 2.7.0 — December 2026
 
 ### New
 - **💼 Deals.** A deal is one opportunity: it links one or more people and, if you want, one company, and holds everything about the negotiation: its stage, history, tasks, documents and notes. The people on a deal are interchangeable: when someone leaves, take them off the deal and add their successor; nothing has to be moved, because the history belongs to the deal.
@@ -82,7 +152,7 @@
 - **Deleting a person keeps their part of a deal's history**: what was logged with them on a deal stays on the deal, marked as a removed contact. Their personal notes and interactions outside deals are deleted as before.
 - Backups now include deals and pipelines. Restoring an older backup keeps your current pipelines.
 
-## 2.6.0 — December 2026
+## easyCRMLite 2.6.0 — December 2026
 
 ### New
 - **🏢 Companies window**: every company with its active people, leads and archived people. Rename a company (its people follow), merge duplicates (their people move to the one you keep), or delete one (its people stay, without a company). Filter to companies with nobody, or with archived people only, to clean the list.
@@ -96,7 +166,7 @@
 - **Location is one field**, written "City, Country". City and country are merged into it on the first start. The place filter offers each city and country found in it.
 - A copy of your database is saved in the `backups` folder before the first start converts anything.
 
-## 2.5.0 — December 2026
+## easyCRMLite 2.5.0 — December 2026
 
 ### Changed
 - **easyCRM now uses the database built into Node.js** instead of the separate `sqlite3` component. Recent versions of npm (12 and later) no longer run the setup step that component needed, so a new install could finish without errors and then fail to start. Now the installer downloads only one small component and nothing has to be built on your computer.
@@ -106,7 +176,7 @@
 ### Fixed
 - Two database queries written in a way the new database does not accept (the count of pending tasks, and Last contact when you log an interaction) were corrected.
 
-## 2.4.1 — December 2026
+## easyCRMLite 2.4.1 — December 2026
 
 ### New
 - **Role field** (e.g. "Head of HR", "CEO") in the contact form. It is shown in small grey text under the name in the table and on cards, and in the contact window. Search finds it, CSV export includes it, and CSV import reads a "Role" (or "Job title", "Title", "Position") column.
@@ -136,7 +206,7 @@
 - The **Add New Task** window shows who the task is for, and always opens with empty fields.
 - The same stray window could appear after editing a task in the Tasks view, or after changing tags or editing a contact from the list. Fixed too.
 
-## 2.4.0 — October 2026
+## easyCRMLite 2.4.0 — October 2026
 
 ### New
 - **Table view: wider Name column**, narrower Company; names stay on one line with the 🔔. Long names, emails or company names are shortened with “…” and shown in full when you hover over them.
@@ -147,7 +217,7 @@
 - **You can see which group you are browsing**: the box at the top you clicked (All Contacts, Tasks Due, Need Follow-up or Archived) is outlined in blue with a “VIEWING” badge.
 - **× in the search box**: appears as soon as you type; one click (or **Esc**) clears the search and shows all contacts again.
 
-## 2.3.0 — October 2026
+## easyCRMLite 2.3.0 — October 2026
 
 ### New
 - **♻️ Restore** (next to 💾 Backup): choose a backup file and easyCRM shows what is in it compared with your current data. On confirmation it **1)** saves a copy of your current database in the `backups` folder (`crm-before-restore-<date>.db`), then **2)** replaces all data with the backup. If anything goes wrong, nothing is changed.
@@ -158,7 +228,7 @@
 - Version 2.2 was internal only; 2.3 contains everything since 2.1.
 - Backups made with 2.1 can be restored with 2.3.
 
-## 2.1.0 — October 2026
+## easyCRMLite 2.1.0 — October 2026
 
 ### New
 - **Clearer contact cards (Grid view)**: equal-height cards with buttons along the bottom, company under the name, a "Follow up" badge instead of orange names, and "Last contact: 12 days ago" with a green / amber / red dot.
@@ -182,7 +252,7 @@
 - Tags can no longer contain commas (a comma now separates tags in the picker).
 
 
-## 2.0.0 — October 2026
+## easyCRMLite 2.0.0 — October 2026
 
 ### New
 - **Companies**: contacts linked to companies; click a company to filter.
