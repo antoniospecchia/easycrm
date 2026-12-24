@@ -35,20 +35,23 @@ $f = "$HOME\Downloads\easyCRM-3.0.5-Windows.exe"; Unblock-File $f; Start-Process
 
 ### Mac
 
-1. Open the ZIP you downloaded, and move **easyCRM** to the **Applications** folder.
-2. Open **Terminal** (press Cmd + Space, type *Terminal*, press Enter), paste this and press Enter. It approves easyCRM, and nothing else, and opens it.
+**One line installs it, with nothing to download first.** Open **Terminal** (press Cmd + Space, type *Terminal*, press Enter), paste this and press Enter:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/easyCRM.app && open /Applications/easyCRM.app
+m=$([ "$(uname -m)" = arm64 ] && echo Apple-silicon || echo Intel); curl -L -o /tmp/easyCRM.zip "https://github.com/antoniospecchia/easyCRM/releases/download/V3.0.5/easyCRM-3.0.5-Mac-$m.zip" && rm -rf /Applications/easyCRM.app && ditto -xk /tmp/easyCRM.zip /Applications && open /Applications/easyCRM.app
 ```
 
-If Terminal warns you about pasting, choose **Paste Anyway**. From then on, open easyCRM from Applications like any other app.
+It recognises your Mac (Apple silicon or Intel), downloads easyCRM from this page, puts it in Applications and opens it. If Terminal warns you about pasting, choose **Paste Anyway**. From then on, open easyCRM from Applications like any other app.
 
-**Or without Terminal:** open easyCRM once and close the message with **Done** (not "Move to Bin"). Go to **System Settings → Privacy & Security**, scroll down to the message about easyCRM, click **Open Anyway** and confirm.
+**Or by clicking:**
+
+1. Open the ZIP you downloaded, and drag **easyCRM** onto **Applications**.
+2. Open it once, and close the message with **Done** (not "Move to Bin").
+3. Go to **System Settings → Privacy & Security**, scroll down to the message about easyCRM, click **Open Anyway** and confirm.
 
 ### Is it safe to approve it?
 
-Approve only a file downloaded from this page. The release notes show the fingerprint (SHA-256) of each file, so you can check that yours is the original, and the program is open source: anybody can read it.
+Install or approve only what comes from this page: the command above downloads the same file as the table. The release notes show the fingerprint (SHA-256) of each file, so you can check that yours is the original, and the program is open source: anybody can read it.
 
 ## What it does
 
@@ -74,7 +77,7 @@ Approve only a file downloaded from this page. The release notes show the finger
 
 1. **Make a backup**: **Settings → Exports and backup → Backup of everything → Save**.
 2. **Close easyCRM.**
-3. **Download** the new version. On Windows, open it. On a Mac, move it to Applications in place of the old one, and approve it as above.
+3. **Download** the new version. On Windows, open it. On a Mac, paste the [line above](#mac) again: it puts the new version in place of the old one.
 
 Your data is kept apart from the program, and stays where it is. easyCRM Lite also keeps a copy of it, as it was just before the last update.
 
@@ -111,8 +114,7 @@ Jane Doe,jane@example.com,+44 20 1234 5678,ACME Ltd,https://acme.example,Met at 
 |---|---|
 | "Windows protected your PC" | **More info → Run anyway**, or the [command](#windows). |
 | Windows says that **Smart App Control** blocked it | This protection has no "Run anyway" for programs that are not registered. Use another computer, or wait for a registered version: we do not suggest turning it off. |
-| "easyCRM Not Opened" on a Mac | The [command](#mac), or **Open Anyway** in System Settings. |
-| "No such file or directory" after the Mac command | easyCRM is not in Applications yet. Move it there and repeat. |
+| "easyCRM Not Opened" on a Mac | Close the message with **Done** and use the [line for Terminal](#mac), or **Open Anyway** in System Settings. |
 | "easyCRM is already open" | An earlier version is open in a Terminal or black window. Close that window, then press **Try Again**. |
 | My contacts are missing | See [Coming from an earlier version](#coming-from-an-earlier-version), or restore your backup. |
 
