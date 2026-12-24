@@ -1,39 +1,65 @@
-# easyCRMLite — Simple, Private, Local CRM
+# easyCRM Lite — Simple, Private, Local CRM
 
 **Open source** (MIT licence) · free to use, personally and commercially
 
-easyCRMLite is a contact manager that runs entirely on your own computer.
-No cloud, no account, no subscription: your data stays on your computer, and easyCRMLite opens only there.
+Your own CRM, in an app for Windows and Mac. No account, no subscription, nothing else to install: your data stays on your computer.
 
 > **More than one person, or on your phone too?** That is **[easyCRM](https://github.com/antoniospecchia/easyCRM-online)**, the online version for several users, on your own hosting. [What it adds](#need-it-for-several-people-or-on-your-phone)
 
-## Two local versions
+## Download version 3.0.5
 
-| | **easyCRMLite pg 3.0.3** | **easyCRMLite 2.10.0** |
-|---|---|---|
-| Database | PostgreSQL, packaged inside the program: no database server to install | SQLite, built into Node.js |
-| Status | Current, still being developed | Frozen: no further changes |
-| Your data | One folder, `data`, about 40 MB even when empty | One file, `crm.db`, usually a few hundred KB |
-| Installed size | About 40 MB | A few MB |
-| Screens | A page for each contact, company and deal | Windows above the list |
-| Users | One, no login | One, no login |
-| Email | Not read by the program | Not read by the program |
-| Moving between them | From 2.10: your `crm.db` is copied at the first start, every value checked | To 3.0: yes, as on the left. Back from 3.0: not possible |
+| Your computer | File |
+|---|---|
+| **Windows** 10 or 11 | **[easyCRM-3.0.5-Windows.exe](https://github.com/antoniospecchia/easyCRM/releases/download/V3.0.5/easyCRM-3.0.5-Windows.exe)** |
+| **Mac with Apple silicon** (M1 or later) | **[easyCRM-3.0.5-Mac-Apple-silicon.zip](https://github.com/antoniospecchia/easyCRM/releases/download/V3.0.5/easyCRM-3.0.5-Mac-Apple-silicon.zip)** |
+| **Mac with Intel** | **[easyCRM-3.0.5-Mac-Intel.zip](https://github.com/antoniospecchia/easyCRM/releases/download/V3.0.5/easyCRM-3.0.5-Mac-Intel.zip)** |
+| **Linux** | [easyCRMLite pg 3.0.4](#the-last-zip-304), the last version as a ZIP |
 
-**Which one?** easyCRMLite pg is the version that keeps growing. easyCRMLite 2.10 stays available, unchanged, for anyone who prefers the smallest program and a single data file. Both need only Node.js.
+Which Mac do you have? Open the Apple menu → **About This Mac**: it says *Chip* for Apple silicon, *Processor* for Intel. The app needs macOS 13 or later.
 
-Everything below describes **easyCRMLite pg**. easyCRMLite 2.10 comes with its own instructions inside its ZIP (see [easyCRMLite 2.10](#easycrmlite-210-sqlite)).
+The Windows and Intel versions are new: if something does not work, please tell us at **contact@easycrm.me**.
+
+**Your computer will warn you the first time.** easyCRM Lite is not registered with Apple and Microsoft yet, so they do not know it and ask you to approve it. Here is how, for each computer, by clicking or with one command.
+
+### Windows
+
+1. Open the file you downloaded. If the browser hesitates to keep it, choose **Keep**.
+2. At "Windows protected your PC", click **More info**, then **Run anyway**.
+3. easyCRM installs by itself, with no administrator password. You find it in the Start menu and on the Desktop.
+
+**Or with one command:** open **PowerShell** from the Start menu, paste this and press Enter. It approves the file in your Downloads folder and opens it.
+
+```powershell
+$f = "$HOME\Downloads\easyCRM-3.0.5-Windows.exe"; Unblock-File $f; Start-Process $f
+```
+
+### Mac
+
+1. Open the ZIP you downloaded, and move **easyCRM** to the **Applications** folder.
+2. Open **Terminal** (press Cmd + Space, type *Terminal*, press Enter), paste this and press Enter. It approves easyCRM, and nothing else, and opens it.
+
+```bash
+xattr -dr com.apple.quarantine /Applications/easyCRM.app && open /Applications/easyCRM.app
+```
+
+If Terminal warns you about pasting, choose **Paste Anyway**. From then on, open easyCRM from Applications like any other app.
+
+**Or without Terminal:** open easyCRM once and close the message with **Done** (not "Move to Bin"). Go to **System Settings → Privacy & Security**, scroll down to the message about easyCRM, click **Open Anyway** and confirm.
+
+### Is it safe to approve it?
+
+Approve only a file downloaded from this page. The release notes show the fingerprint (SHA-256) of each file, so you can check that yours is the original, and the program is open source: anybody can read it.
 
 ## What it does
 
-- **Deals and pipelines**: each opportunity links its people (with roles) and one company, and keeps its own history, tasks and documents. Pipelines per kind of business, with stages that have a timeframe and critical tasks; a board where deals move from stage to stage. When a deal enters a stage, the critical tasks of that stage are added to it; you decide what they are in **Settings → Pipelines**, or from the deal, with **Edit the tasks of this stage**. easyCRMLite pg opens on Deals.
-- **A page for every contact, company and deal**, with its own address: the browser's Back button returns to the list as it was. Click a field to change it; Undo is offered for a few seconds.
+- **Deals and pipelines**: each opportunity links its people (with roles) and one company, and keeps its own history, tasks and documents. Pipelines per kind of business, with stages that have a timeframe and critical tasks; a board where deals move from stage to stage. When a deal enters a stage, the critical tasks of that stage are added to it; you decide what they are in **Settings → Pipelines**, or from the deal, with **Edit the tasks of this stage**. easyCRM Lite opens on Deals.
+- **A page for every contact, company and deal**, with everything about it: going back returns you to the list as it was. Click a field to change it; Undo is offered for a few seconds.
 - **Contacts** with role, occupation (from a list), email and personal email, phone, website, company, location, source, LinkedIn, Interaction (where the conversation stands, from a list, with a date) and tags
 - **Leads and Contacts**: each person is a Lead (has not answered yet) or a Contact (the conversation has started); Leads have their own view. **Archive** keeps the list clean.
-- **Companies** with their own email, phone, website and location; a company's page lists its contacts, leads, archived people and deals. Companies can be merged, tagged and deleted.
+- **Companies** with their own email, phone, website and location; a company's page lists its contacts, leads, archived people and deals. A company also has its own notes, documents and postal address. Companies can be merged, tagged and deleted, and a contact that is really a company can become one.
 - **Tasks** with a date and, if they need one, a time; on a deal, with one person or with everybody. An **interaction log** (calls, emails, meetings), **notes** with date and time, and **documents** as web links (Google Drive, Dropbox…)
 - **Follow-up** 🔔: contacts you have not been in touch with for 30 days are flagged
-- **Email from easyCRMLite pg**: tick several people and click Email: your mail app opens with them in BCC, and easyCRMLite pg offers to record it
+- **Email from easyCRM Lite**: tick several people and click Email: your mail app opens with them in BCC, and easyCRM Lite offers to record it
 - **Search** across everybody and every field; **Filters** saved on any field of people, companies or deals, built in lines with "and" / "or"
 - **Bulk actions**: tag, archive, flag, add tasks, set a field or delete several records at once
 - **Settings → Lists**: the values behind Interaction, Occupation, Source, Location, Role in a deal and Tags: add, rename, merge, reorder, delete, with a safety copy before each change
@@ -41,82 +67,33 @@ Everything below describes **easyCRMLite pg**. easyCRMLite 2.10 comes with its o
 - **Exports and backup**: CSV of everybody, of an import or of a filter, and a backup of everything, saved on your **Desktop or in Downloads**, with **Show in Finder** (Explorer on Windows). **Restore** puts a backup back
 - **Place names in their own language**: Milano, not Milan; Lefkosia and Lemesos in Cyprus
 
-**How to use it, day by day:** see the **User's Guide**, `Users Guide.pdf`, inside the ZIP.
 
-## Download
+**How to use it, day by day:** the **User's Guide** is inside the app, in **Help → User's Guide**.
 
-Get the latest version from the **Releases** page:
+## Updating
 
-👉 **<https://github.com/antoniospecchia/easyCRM/releases/latest>**
+1. **Make a backup**: **Settings → Exports and backup → Backup of everything → Save**.
+2. **Close easyCRM.**
+3. **Download** the new version. On Windows, open it. On a Mac, move it to Applications in place of the old one, and approve it as above.
 
-Under **Assets**, click **`easyCRMLite-pg-v3.0.3.zip`** (the version number changes with each release).
+Your data is kept apart from the program, and stays where it is. easyCRM Lite also keeps a copy of it, as it was just before the last update.
 
-> Use the ZIP from **Releases**, not the green **Code → Download ZIP** button: the Releases ZIP is the tested program, and on Mac and Linux it keeps the start files ready to run.
+### Coming from an earlier version
 
-To be told when a new version comes out: on the GitHub page click **Watch → Custom → Releases** (needs a free GitHub account).
-
-## Installation
-
-You need **Node.js 22.13 or newer**, the free engine easyCRMLite pg runs on. Install the **LTS** version (the one marked "Recommended") from <https://nodejs.org>. Nothing else: PostgreSQL is inside easyCRMLite pg.
-
-### Windows
-
-1. Install Node.js LTS from <https://nodejs.org>. Keep the default options.
-2. Download the ZIP (see [Download](#download) above).
-3. Right-click the ZIP → **Extract All…** and choose a folder, e.g. `Documents`.
-4. **Coming from easyCRMLite 2.10?** Copy your `crm.db` into the new folder now (see [Coming from easyCRMLite 2.10](#coming-from-easycrmlite-210)).
-5. Open the extracted folder and double-click **`install.bat`**.
-   If Windows shows "Windows protected your PC", click **More info → Run anyway**.
-6. When the installation finishes, answer `y` to start easyCRMLite pg. Your browser opens at <http://localhost:3000>.
-
-**Every day after that:** double-click **`start-easyCRMLite-pg.bat`**. Keep the black window open while you use easyCRMLite pg; close it to stop.
-
-### macOS
-
-1. Install Node.js LTS from <https://nodejs.org>.
-2. Download the ZIP (see [Download](#download) above) and double-click it to extract it, e.g. into `Documents`.
-3. **Coming from easyCRMLite 2.10?** Copy your `crm.db` into the new folder now (see [Coming from easyCRMLite 2.10](#coming-from-easycrmlite-210)).
-4. Open the extracted folder and double-click **`start-easyCRMLite-pg.command`**. The first time, it installs easyCRMLite pg.
-5. **If macOS blocks the file**, close the message with **Done** (not "Move to Trash"). Open **System Settings → Privacy & Security**, scroll down to the message about `start-easyCRMLite-pg.command`, click **Open Anyway** and confirm.
-6. When the installation finishes, type `y` and press Enter. Your browser opens at <http://localhost:3000>.
-
-**Every day after that:** double-click the same file, **`start-easyCRMLite-pg.command`**. Keep its window open while you use easyCRMLite pg.
-
-**If the double-click does not work**, install from Terminal, with nothing to type: open **Terminal**, drag the file **`install.sh`** (the file, not the folder) onto its window, then press Enter once.
-
-> macOS marks every file downloaded from the internet, and blocks the marked ones it does not know. The installer takes that mark off the easyCRMLite pg folder, and only that folder, so that macOS does not ask again at every start.
-
-### Linux
-
-Any Linux that runs a current Node.js LTS.
-
-```bash
-cd easyCRMLite-pg-v3.0.3
-./install.sh
-./start.sh
-```
-
-## Coming from easyCRMLite 2.10
-
-Your contacts come with you, checked value by value.
-
-1. **Close easyCRMLite 2.10.**
-2. Copy **`crm.db`** from your old easyCRMLite folder into the new `easyCRMLite-pg-v3.0.3` folder (on a Mac, hold **Option** while dragging, so it is copied, not moved).
-3. Install and start easyCRMLite pg as above. At its first start it saves a copy of `crm.db` in `backups/`, copies everything into PostgreSQL, compares every value, and tells you how many people, companies and deals it brought over.
-
-- `crm.db` itself is not changed, and your old folder is not touched: easyCRMLite 2.10 still opens it.
-- If any value differs, nothing is kept and easyCRMLite pg says why. To start with no data instead, move `crm.db` out of the folder.
-- **There is no way back**: what you enter in easyCRMLite pg cannot be moved to easyCRMLite 2.10.
-- Files on your computer that you attached to contacts in 2.10 still open from easyCRMLite pg. New documents are web links.
+| You have | What to do |
+|---|---|
+| **3.0.4** (START-HERE) | Close it and open the app: it uses the same data. Then delete the old easyCRM icon from the Desktop. |
+| **3.0.0 to 3.0.3** | Make a backup, close it and open the app. It finds your data, copies it and tells you where it found it. The old folder is not changed. If it does not find it, restore the backup. |
+| **2.10** (SQLite) | Close it. In the app, open **Settings → Exports and backup** and, under **Restore from a backup**, choose the file `crm.db` in your old folder. Every value is compared. There is no way back to 2.10. |
 
 ## Your data
 
-- Everything lives in the **`data`** folder inside the easyCRMLite pg folder.
-- **To back up**: **Settings → Exports and backup → Backup of everything → Save**, then choose Desktop or Downloads. To copy the `data` folder by hand instead, **close easyCRMLite pg first**: a copy taken while it runs can be broken.
-- **To restore**: **Settings → Exports and backup → Restore from a backup**. The backup takes the place of everything in the CRM; a safety copy of what was there is kept first, and every value is checked. Backups made by 3.0.0 work too.
-- **One easyCRMLite pg at a time**: a second one on the same data stops with a message instead of starting.
-- easyCRMLite pg only listens on your own computer (`127.0.0.1`); other devices on your network cannot open it.
-- Before a merge, a list change, the deletion of an import or a restore, a **safety copy** of all the data is kept (the last 30), in **Settings → Exports and backup**.
+- Everything is in the folder **`easyCRMLite`** in your home folder: `data` is the CRM, `backups` the copy made before an update.
+- **To back up**: **Settings → Exports and backup → Backup of everything → Save**. Keep the file somewhere that is not this computer.
+- **To restore**: the same page, **Restore from a backup**. A safety copy of what was there is kept first, and every value is checked.
+- easyCRM Lite sends nothing online. Links you click open in your browser or in your mail program.
+- Before a merge, a list change, the deletion of an import or a restore, a **safety copy** of all the data is kept (the last 30).
+- **To remove the program**: on Windows from Settings → Apps, on a Mac by moving easyCRM to the Bin. Your data stays until you delete the folder `easyCRMLite`.
 
 ### Importing contacts (CSV)
 
@@ -127,71 +104,54 @@ Name,Email,Phone,Company,Website,Notes,Tags
 Jane Doe,jane@example.com,+44 20 1234 5678,ACME Ltd,https://acme.example,Met at expo,"client,vip"
 ```
 
-## Updating to a newer easyCRMLite pg
-
-Unzip the new version into its own folder and copy your `data` folder across. Your old folder stays untouched, so it is also your backup.
-
-**Which version do I have?** When easyCRMLite pg starts, its window shows a line like `Version: 3.0.3`; it is also in **Settings → About**.
-
-1. **Close easyCRMLite pg**: close its window (on a Mac, press **Ctrl+C** in Terminal first).
-2. **Download** the new ZIP and extract it into a new folder. Never extract it into your old folder.
-3. **Copy your data**: copy the **`data`** folder from the old folder into the new one.
-4. **Install**, in the new folder: double-click `install.bat` (Windows) or `start-easyCRMLite-pg.command` (Mac), or run `./install.sh` (Linux). On a Mac, the new version may need **Open Anyway** once, as in the [installation](#macos).
-5. **Start** from the new folder, and hard-refresh the browser (**Ctrl+F5** on Windows, **Cmd+Shift+R** on a Mac) so it loads the new screens.
-6. Check your contacts are all there. Keep the old folder for a few weeks, then delete it.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| "Node.js is not installed" | Install Node.js LTS from nodejs.org, then close and reopen the installer. |
-| "easyCRMLite pg needs Node.js 22.13 or newer" | Install the current **LTS** version from nodejs.org, then run the installer again. |
-| "permission denied" in Terminal (Mac) | The folder was dragged instead of the file. Drag **`install.sh`** onto the Terminal window and press Enter. |
-| macOS asks for approval at every start | Versions before 3.0.2 did not take off the download mark. Update to the latest version. |
-| Installation fails | Check your internet connection (the installer downloads its components, PostgreSQL included), delete the `node_modules` folder and run the installer again. |
-| "easyCRMLite pg is already open, in another window" | Use that window, or close it and start again. |
-| "Port 3000 is already in use" | easyCRMLite pg, or easyCRMLite 2.10, is already running in another window. Close it and start again. |
-| "Your easyCRMLite data could not be copied" | Open `crm.db` once with easyCRMLite 2.10, close it, and start easyCRMLite pg again. The message says what differed. |
-| My contacts are missing after an update | The new folder was started without your `data` folder. Close it, copy `data` from the old folder into the new one (replace the empty one), and start again. |
-| The page doesn't open by itself | Open <http://localhost:3000> in your browser. |
-| Changes don't show after an update | Hard-refresh the page: `Ctrl+F5` (Windows) or `Cmd+Shift+R` (Mac). |
+| "Windows protected your PC" | **More info → Run anyway**, or the [command](#windows). |
+| Windows says that **Smart App Control** blocked it | This protection has no "Run anyway" for programs that are not registered. Use another computer, or wait for a registered version: we do not suggest turning it off. |
+| "easyCRM Not Opened" on a Mac | The [command](#mac), or **Open Anyway** in System Settings. |
+| "No such file or directory" after the Mac command | easyCRM is not in Applications yet. Move it there and repeat. |
+| "easyCRM is already open" | An earlier version is open in a Terminal or black window. Close that window, then press **Try Again**. |
+| My contacts are missing | See [Coming from an earlier version](#coming-from-an-earlier-version), or restore your backup. |
 
 ## Known limitations
 
-- Single user, no login: anyone who can use your computer can open easyCRMLite pg.
-- easyCRMLite pg does not read your email: it does not see the messages you send or receive. The online version, easyCRM, does.
+- Single user, no login: anyone who can use your computer can open easyCRM Lite.
+- It does not read your email. The online version, easyCRM, does.
 - New documents are web links; files on your computer attached in 2.10 still open.
 - Tags cannot contain a comma (commas separate tags).
 - All contacts load at once; comfortable up to a few thousand.
 
-## easyCRMLite 2.10 (SQLite)
+## The last ZIP: 3.0.4
 
-easyCRMLite 2.10.0 remains available, frozen as it was published: on the **Releases** page, open **V2.10.0** and download **`easyCRM-v2.10.0.zip`**. Its installation and use are described in the README inside that ZIP.
+**[easyCRMLite pg 3.0.4](https://github.com/antoniospecchia/easyCRM/releases/tag/V3.0.4)** is the last version as a simple ZIP, for Linux and for anyone who prefers it. It needs **Node.js 22.13 or newer** (the LTS version from <https://nodejs.org>) and runs in a Terminal window. Its instructions are in the README inside the ZIP. On Linux, in the extracted folder:
 
-👉 <https://github.com/antoniospecchia/easyCRM/releases/tag/V2.10.0>
+```bash
+chmod +x Linux/START-HERE-Linux.sh && ./Linux/START-HERE-Linux.sh
+```
+
+The older [easyCRMLite 2.10](https://github.com/antoniospecchia/easyCRM/releases/tag/V2.10.0), on SQLite, also remains available, unchanged.
 
 ## Open source: change it if you like
 
-The program in the ZIP is the code itself, readable. The MIT licence lets you use it, change it and pass it on, also commercially, as long as the licence stays with it. If you change it, know that:
-
-- **An update is a new folder**, so your changes are not in it: you have to make them again. Keep a copy of them.
-- **If you change the database**, a new version may not open your data. Save a backup first.
-- We cannot look into faults that come from the changes.
+The MIT licence lets you use the program, change it and pass it on, also commercially, as long as the licence stays with it. The code is readable inside the app and inside the 3.0.4 ZIP. An update replaces the program, so keep a copy of your changes. If you change the database, a new version may not open your data. We cannot look into faults that come from the changes.
 
 easyCRM, the online version, is a separate product with a licence of its own.
 
 ## Need help?
 
-Support is not provided, and it should not be needed: easyCRMLite and easyCRM are made to be installed and used on your own. If you really need some, write to **contact@easycrm.me** and we will evaluate what we can do.
+Support is not provided, and it should not be needed: easyCRM Lite and easyCRM are made to be installed and used on your own. If you really need some, write to **contact@easycrm.me** and we will evaluate what we can do.
 
 ## Need it for several people, or on your phone?
 
-**[easyCRM](https://github.com/antoniospecchia/easyCRM-online)** is the online version: everything in easyCRMLite pg, plus several users with roles, access from your phone, and your email and calendar meetings in each contact's history. It is a separate product, for sale to businesses:
+**[easyCRM](https://github.com/antoniospecchia/easyCRM-online)** is the online version: everything in easyCRM Lite, plus several users with roles, access from your phone, and your email and calendar meetings in each contact's history. It is a separate product, for sale to businesses:
 
 - **£100, paid once.** No subscription, any number of users, and updates are free.
 - **You install it, on hosting of your own.** Hosting and installation are not included in the price. You pay when you have seen that it runs.
 - **It is yours alone**: your copy, your server, your database. Nobody else's data is in it, and we have no access to it.
-- **Your data moves with you**: the backup of easyCRMLite pg (or the `crm.db` of easyCRMLite 2.10) goes into easyCRM, with companies, deals, tasks and history, and every value is checked.
+- **Your data moves with you**: the backup of easyCRM Lite (or the `crm.db` of easyCRMLite 2.10) goes into easyCRM, with companies, deals, tasks and history, and every value is checked.
 
 👉 **Download it and see how it works: <https://github.com/antoniospecchia/easyCRM-online>**
 
@@ -209,6 +169,6 @@ What it needs, and what it does:
 
 Created by **Antonio Specchia** — <https://easycrm.me>
 Published by Strategic Links London Ltd.
-Built with Node.js, Express and plain JavaScript: easyCRMLite pg and easyCRM on PostgreSQL, easyCRMLite 2.10 on SQLite.
+Built with Electron, Node.js, Express, PostgreSQL (PGlite) and plain JavaScript.
 
-Bug reports and ideas: <https://github.com/antoniospecchia/easyCRM/issues>
+Bug reports and ideas: **contact@easycrm.me**, or <https://github.com/antoniospecchia/easyCRM/issues>

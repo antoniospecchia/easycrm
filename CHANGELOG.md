@@ -1,5 +1,48 @@
 # Changelog
 
+## easyCRM Lite 3.0.5 — December 2026
+
+**easyCRM Lite is now an app, for Windows and Mac.** It is the same program as easyCRMLite pg, in a window of its own.
+
+### New
+- **Nothing else to install.** Node.js is no longer needed, and there is no Terminal or black window to keep open.
+- **It opens like any other program**: from Applications on a Mac, from the Start menu or the Desktop on Windows.
+- **Your data comes with you.** easyCRM Lite opens the data of 3.0.4 where it is, and finds and copies that of 3.0.0 to 3.0.3 the first time.
+- **A copy of your data is made** before a new version opens it for the first time, in the folder `backups`.
+- **Nothing goes online by itself.** Links you click open in your browser or in your mail program.
+- **The User's Guide** describes the app.
+
+### Good to know
+- easyCRM Lite is not registered with Apple and Microsoft yet: the first opening needs an approval, explained in the README.
+- On Linux, 3.0.4 remains the version to use.
+
+
+## easyCRMLite pg 3.0.4 — December 2026
+
+**The last version as a ZIP.** From 3.0.5, easyCRM Lite is an app for Windows and Mac.
+
+### New
+- **START-HERE**: one file to double-click, wherever you extracted the ZIP. It installs easyCRMLite pg the first time, updates it when the version is newer, and starts it. There is no question to answer in the window.
+- **One permanent place**, the folder `easyCRMLite` in your home folder. An update replaces the program and leaves your data where it is: there is no `data` folder to copy any more. The first time, it finds the data of 3.0.0 to 3.0.3 and copies it there.
+- **An icon on the Desktop**, `easyCRM`, that stays the same after an update.
+- **A page called Start here** at the first opening: why there is a Terminal window and why it stays open, how to open easyCRMLite pg every day, what to do first, and the User's Guide to read or save. Hide it when you like; it stays in **Settings → Guide**.
+- **The browser says when easyCRMLite pg is closed**, and goes on by itself when you open it again.
+- **A company has its own notes and documents**, and a postal address beside its location.
+- **Make it a company**, in the … menu of a contact, for a contact that is really a company: its notes, history and documents move with it. Undo is offered right after.
+- **Companies to review remembers your answers**: “Not a match” is kept until the role of the person changes. A company whose name is also a common phrase can be marked, and what it finds goes in a list apart.
+
+### Changed
+- **Type is now Lead or Contact.** Companies kept as cards among your contacts are listed in **Settings → Companies to review**, where you convert them. Nothing is converted until you say so.
+- The window explains itself in plain words, and the browser opens when the program is ready.
+- `install.sh`, `install.bat` and the `start-easyCRMLite-pg` files are replaced by START-HERE.
+- A new colour, and a new picture on the Desktop and in the browser tab.
+
+### Corrected
+- After a power cut, easyCRMLite pg could say it was already open when it was not.
+
+### Updating from 3.0.0, 3.0.1, 3.0.2 or 3.0.3
+Make a backup, close easyCRMLite pg and open START-HERE: it finds your data and copies it to its new place. Your old folder is not changed.
+
 ## easyCRMLite pg 3.0.3 — December 2026
 
 ### New
