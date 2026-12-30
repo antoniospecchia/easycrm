@@ -1,5 +1,22 @@
 # Changelog
 
+## easyCRM Lite 3.0.6 — December 2026
+
+### New
+- **Campaigns** is a new field on every person: tick what you sent them, each with its day. The list is yours, in **Settings → Lists → Campaigns**.
+- **Many people at once**: select them and press **Add campaign** or **Remove campaign**. When you email many people, choose the campaign in the same window.
+- **Filters**: who has, or has not, been sent a campaign, and when the last one was sent.
+- **Import and export**: Campaigns has a column of its own. An import adds campaigns and never takes one away.
+- **Google Chat**: a button on the page of people with a Gmail address. It copies the address and opens Google Chat in your browser, then easyCRM asks whether you sent the message, and logs it without its text. For anybody else, **Message on Google Chat** is in the … menu.
+
+### Changed
+- **The history** has a clearer line between one entry and the next.
+- **The User's Guide** covers all this, and explains company names that are also common expressions.
+
+### Good to know
+- easyCRM Lite still sends nothing online: it recognises Gmail addresses only, because to recognise a company that uses Google it would have to ask the internet.
+- Your data is updated the first time you open this version. A copy as it was is kept in the folder `backups`.
+
 ## easyCRM Lite 3.0.5 — December 2026
 
 **easyCRM Lite is now an app, for Windows and Mac.** It is the same program as easyCRMLite pg, in a window of its own.
